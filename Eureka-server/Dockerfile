@@ -14,4 +14,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.war app.war
 
+EXPOSE 9000
+
 CMD ["sh", "-c", "java -Dserver.port=${PORT:-9000} -jar app.war"]
