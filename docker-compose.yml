@@ -1,0 +1,83 @@
+
+services:
+  eureka-server:
+    build: ./Eureka-server
+    container_name: eureka-server
+    ports:
+      - "9000:9000"
+    networks:
+      - soa-network
+
+  api-gateway:
+    build: ./API-Gateway
+    container_name: api-gateway
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  user-service:
+    build: ./User-service
+    container_name: user-service
+    ports:
+      - "8001:8001"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  session-service:
+    build: ./Session-service
+    container_name: session-service
+    ports:
+      - "8002:8002"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  station-service:
+    build: ./Station-service
+    container_name: station-service
+    ports:
+      - "8003:8003"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  billing-service:
+    build: ./Billing-service
+    container_name: billing-service
+    ports:
+      - "8004:8004"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  grid-load-balancing-service:
+    build: ./Grid-load-balancing-service
+    container_name: grid-load-balancing-service
+    ports:
+      - "8005:8005"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  notification-service:
+    build: ./Notification-service
+    container_name: notification-service
+    ports:
+      - "8007:8007"
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+networks:
+  soa-network:
+    driver: bridge
