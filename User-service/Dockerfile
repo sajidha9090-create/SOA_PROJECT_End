@@ -15,5 +15,4 @@ WORKDIR /app
 COPY --from=build /workspace/target/*.war /app/app.war
 
 EXPOSE 8001
-
-ENTRYPOINT ["java", "-jar", "/app/app.war", "--spring.profiles.active=docker"]
+ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8001} -jar /app/app.war --spring.profiles.active=docker"]
